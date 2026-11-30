@@ -10,7 +10,7 @@ export const siteConfig = {
   intro: 'I draw the checks and workflows behind SQL, data pipelines, and data warehouses, with short explanations for each sketch.',
   locale: 'en',
   themeColor: '#0a0a0a',
-  contentUpdated: '2026-11-23',
+  contentUpdated: '2026-12-01',
   ogImagePath: '/og-image.png',
   ogImageAlt: 'Data Sketch: data engineering visual notes. One diagram. One practical lesson.',
   twitterHandle: '@caesarmario_',
@@ -23,5 +23,9 @@ export const siteConfig = {
     hostname: 'datasketch.caesarmar.io',
     umamiWebsiteId: 'daf49df6-d97c-46a5-adc4-596b58be9260',
     cloudflareToken: 'bcab4397f11c4bb69df934e6a7c39b9c',
+    lessonCampaigns: [
+      { path: '/sketches/full-refresh-vs-incremental-load/', source: 'linkedin', medium: 'social', content: 'post-body' },
+      { path: '/sketches/join-duplication-debugging/', source: 'newsletter', medium: 'email', content: 'newsletter-body' },
+    ],
   },
 };

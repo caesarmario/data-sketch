@@ -39,10 +39,10 @@ test('twelve ordered cards include ten published lessons and two asset-free teas
   assert.deepEqual(fs.readdirSync('public/images/data-sketch').sort(), ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'].map(number => `data-sketch-episode-${number}.jpg`));
 });
 
-test('episodes 01-04 keep their original content, URLs and image bytes', () => {
+test('episodes 01-04 keep the approved copy, URLs and original image bytes', () => {
   const digest = value => createHash('sha256').update(value).digest('hex');
   const originalContent = data.sketches.slice(0, 4).map(sketch => Object.fromEntries(Object.entries(sketch).filter(([key]) => key !== 'modifiedAt')));
-  assert.equal(digest(JSON.stringify(originalContent)), '7aca03a7bf33e9b9362e0fde15c975333ce4bcbf8565bebb5d7ad32f422ee237');
+  assert.equal(digest(JSON.stringify(originalContent)), '56ac04844585d35101342347ae5fa259bb9f66331b45c980b4e9caf6aa1fddf2');
   const imageHashes = [
     '6596a6f7087a52c54cb42742de4f4a4364aa33f8f2890cd29a59583c93bcffc4',
     'a0014dd170381847fb519ec1f7c715ce1430dc6f850db2a70e6598befd039a84',
@@ -52,6 +52,29 @@ test('episodes 01-04 keep their original content, URLs and image bytes', () => {
   data.sketches.slice(0, 4).forEach((sketch, index) => {
     assert.equal(digest(fs.readFileSync(`public${sketch.image}`)), imageHashes[index]);
   });
+});
+
+test('the two pilots publish exactly their curated related lessons in HTML and Markdown', () => {
+  const files = generateFiles();
+  const pilots = new Map([[2, [6, 10]], [3, [7, 5]]]);
+  for (const route of routeManifest.filter(entry => entry.kind === 'lesson')) {
+    const current = data.findPublishedSketch(route.episodeId);
+    const related = pilots.get(route.episodeId) ?? [];
+    const html = fs.readFileSync(`dist/${route.output}`, 'utf8');
+    const markdown = files[route.markdownOutput];
+    assert.ok(html.includes(current.href), 'Original post link remains available');
+    assert.equal((html.match(/data-lesson-placement="related"/g) ?? []).length, related.length);
+    assert.equal(markdown.includes('## Related lessons'), related.length > 0);
+    const section = markdown.split('## Related lessons\n\n')[1];
+    if (!section) continue;
+    assert.deepEqual(section.trim().split('\n'), related.map(id => {
+      const lesson = data.findPublishedSketch(id);
+      assert.ok(html.includes(`href="${lesson.lessonPath}" data-lesson-placement="related"`));
+      return `- [${lesson.title}](${siteConfig.baseUrl}${lesson.lessonPath}index.md)`;
+    }));
+  }
+  const sketch = data.findPublishedSketch(2);
+  for (const relatedIds of [[2], [6, 6], [12]]) assert.throws(() => data.relatedLessons({ ...sketch, relatedIds }));
 });
 
 test('published captions preserve the verified text in HTML and Markdown; unreleased previews have no assets or links', async () => {

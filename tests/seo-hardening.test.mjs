@@ -19,7 +19,7 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const schemaGraph = head => JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('editorial dates describe website updates without changing publication months', () => {
-  const updatedDates = { 10: '2026-11-03', 11: '2026-11-23' };
+  const updatedDates = { 2: '2026-12-01', 3: '2026-12-01', 10: '2026-11-03', 11: '2026-11-23' };
   for (const sketch of sketches.filter(entry => entry.status === 'published')) {
     assert.equal(sketch.modifiedAt, updatedDates[sketch.id] ?? '2026-10-21');
     assert.match(sketch.dateTime, /^\d{4}-\d{2}$/);
@@ -33,7 +33,7 @@ test('editorial dates describe website updates without changing publication mont
 
 test('updating one episode changes only its lesson and the gallery lastmod', () => {
   const before = routeManifest.map(route => calculateRouteLastmod(route, sketches, siteConfig.contentUpdated));
-  const changed = sketches.map(sketch => sketch.id === 9 ? { ...sketch, modifiedAt: '2026-11-24' } : sketch);
+  const changed = sketches.map(sketch => sketch.id === 9 ? { ...sketch, modifiedAt: '2026-12-02' } : sketch);
   const after = routeManifest.map(route => calculateRouteLastmod(route, changed, siteConfig.contentUpdated));
   assert.deepEqual(routeManifest.filter((route, index) => before[index] !== after[index]).map(route => route.path), ['/', '/sketches/partitioning/']);
   for (const lesson of lessons) {

@@ -2,7 +2,7 @@
 
 Canonical page: https://datasketch.caesarmar.io/privacy
 
-Updated: 2026-11-08
+Updated: 2026-12-01
 
 ## Your newsletter subscription
 
@@ -14,7 +14,7 @@ Beehiiv processes your email address and subscription information. Its service m
 
 ## Cookies and website visits
 
-The embedded beehiiv form can use cookies to remember referral information and subscription status. I use Umami to count page visits and Cloudflare Web Analytics to measure visits and website performance. This website does not send your email address or signup form values to those services.
+The embedded beehiiv form can use cookies to remember referral information and subscription status. I use Umami to count page visits and clicks on lesson links. When you arrive from a tagged LinkedIn or newsletter link, Umami receives the campaign label. I use Cloudflare Web Analytics to measure visits and website performance. This website does not send email addresses or signup form values to either analytics service.
 
 ## Your choices
 

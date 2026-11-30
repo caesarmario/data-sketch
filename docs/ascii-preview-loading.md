@@ -2,6 +2,10 @@
 
 Updated 29 October 2026 (Asia/Jakarta), build `v2026.10.29`.
 
+December 2026 follow-up: primary diagrams no longer wait for the reveal.
+This document describes the October release. See
+[lesson discovery](lesson-discovery-2026-12-01.md) for the current scope.
+
 The owner approved an ASCII-first entrance on every refresh, including when the
 image file is cached. File caching remains enabled; playback state is reset by a
 new document. Within one document, scroll, sorting and responsive sizing do not

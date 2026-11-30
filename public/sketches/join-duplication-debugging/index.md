@@ -1,6 +1,6 @@
 # Join Duplication Debugging Workflow
 
-> When a join pushes the numbers up, I check row counts and aggregation first. Then I work through key uniqueness, table grain, join type, and null behavior before changing the query.
+> If a join inflates your totals, compare row counts before and after the join. Then check what one row represents in each table and how many rows each key can match before you change the query.
 
 April 2026 | SQL
 
@@ -40,3 +40,8 @@ Follow the row counts, keys, grain, and join behavior in order. Each check narro
 
 - [Original LinkedIn post](https://www.linkedin.com/posts/caesarmario_sql-dataengineering-analyticsengineering-activity-7447440590171979776-NY45)
 - [Mario Caesar](https://caesarmar.io/index.md)
+
+## Related lessons
+
+- [A Simple Reconciliation Workflow](https://datasketch.caesarmar.io/sketches/reconciliation-workflow/index.md)
+- [Data Contracts: What Should a Pipeline Promise?](https://datasketch.caesarmar.io/sketches/data-contracts/index.md)

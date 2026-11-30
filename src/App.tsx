@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight, Clock3, Globe, ListOrdered } from 'lucide-reac
 import { siteConfig } from '../site.config.mjs';
 import { newsletterConfig } from '../newsletter.config.mjs';
 import { routeManifest } from '../site.routes.mjs';
-import { DEFAULT_SORT_ORDER, findPublishedSketch, sketches, sortSketches, type PublishedSketch, type SortOrder } from './data/sketches';
+import { DEFAULT_SORT_ORDER, findPublishedSketch, relatedLessons, sketches, sortSketches, type PublishedSketch, type SortOrder } from './data/sketches';
 import BackToTop from './components/BackToTop';
 import SketchCard from './components/SketchCard';
 import Spotlight from './components/Spotlight';
@@ -107,6 +107,7 @@ type LessonSketch = PublishedSketch & { id: number; title: string; lesson: strin
 
 function LessonPage({ sketch }: { sketch: LessonSketch }) {
   const number = String(sketch.id).padStart(2, '0');
+  const related = relatedLessons(sketch);
   return (
     <main id="main-content" className="lesson-page" tabIndex={-1}>
       <a className="back-to-gallery" href="/"><ArrowLeft size={17} aria-hidden="true" />Back to gallery</a>
@@ -118,7 +119,7 @@ function LessonPage({ sketch }: { sketch: LessonSketch }) {
           <p className="lesson-byline">By <a href={siteConfig.portfolioUrl}>Mario Caesar</a><span aria-hidden="true"> · </span><time dateTime={sketch.dateTime}>{sketch.month}</time></p>
         </header>
         <figure className="lesson-figure">
-          <AsciiImage src={sketch.image} alt={sketch.imageAlt} priority />
+          <AsciiImage src={sketch.image} alt={sketch.imageAlt} priority reveal={false} />
         </figure>
         {sketch.caption && <section className="lesson-walkthrough" aria-labelledby="caption-heading">
           <h2 id="caption-heading">LinkedIn caption</h2>
@@ -136,6 +137,14 @@ function LessonPage({ sketch }: { sketch: LessonSketch }) {
         </aside>
         <a className="original-post-link" href={sketch.href} target="_blank" rel="noopener noreferrer">View the original LinkedIn post <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
       </article>
+      {related.length > 0 && <nav className="lesson-related" aria-labelledby="lesson-related-heading">
+        <h2 id="lesson-related-heading">Related lessons</h2>
+        <ul>
+          {related.map(lesson => <li key={lesson.id}>
+            <a className="read-lesson" href={lesson.lessonPath} data-lesson-placement="related">{lesson.title} <span aria-hidden="true">→</span></a>
+          </li>)}
+        </ul>
+      </nav>}
       <aside className="lesson-newsletter" aria-labelledby="lesson-newsletter-heading">
         <div><h2 id="lesson-newsletter-heading">Get Data Sketch by email</h2><p>Two emails a month on SQL and data engineering, with diagrams and worked examples.</p></div>
         <a href={newsletterConfig.path} className="subscribe-link">Subscribe</a>

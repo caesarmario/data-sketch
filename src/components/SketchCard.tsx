@@ -8,8 +8,7 @@ export default function SketchCard({ sketch, priority }: { sketch: Sketch; prior
   const src = sketch.status === 'published' ? sketch.image : undefined;
   const [failedSrc, setFailedSrc] = useState<string>();
   const unavailable = useCallback(() => setFailedSrc(src), [src]);
-  // Download priority does not change whether a published preview can reveal.
-  const { containerRef, imageRef, placeholderRef } = useAsciiImage(src, unavailable);
+  const { containerRef, imageRef, placeholderRef } = useAsciiImage(src, unavailable, { reveal: !priority });
   const failed = src !== undefined && failedSrc === src;
   const number = String(sketch.id).padStart(2, '0');
 
@@ -34,7 +33,7 @@ export default function SketchCard({ sketch, priority }: { sketch: Sketch; prior
   return (
     <article className="sketch-card sketch-card-live">
       <a className="card-link" href={sketch.href} target="_blank" rel="noopener noreferrer" aria-labelledby={`episode-${sketch.id}`}>
-        <div key={src} ref={containerRef} className="sketch-image ascii-image" data-ascii-image="" data-image-state="pending">
+        <div key={src} ref={containerRef} className="sketch-image ascii-image" data-ascii-image={priority ? undefined : ''} data-image-state={priority ? 'ready' : 'pending'}>
           {failed ? <div className="image-fallback" role="img" aria-label={sketch.imageAlt}>
             <span>Diagram preview unavailable</span><span className="text-accent">Open the original LinkedIn post <ArrowUpRight size={16} /></span>
           </div> : <img
@@ -42,7 +41,7 @@ export default function SketchCard({ sketch, priority }: { sketch: Sketch; prior
             loading={priority ? 'eager' : 'lazy'} {...{ fetchpriority: priority ? 'high' : 'auto' }}
             decoding="async"
           />}
-          <div ref={placeholderRef} className="ascii-image-placeholder" hidden aria-hidden="true" dangerouslySetInnerHTML={{ __html: asciiPlaceholderHTML }} />
+          {!priority && <div ref={placeholderRef} className="ascii-image-placeholder" hidden aria-hidden="true" dangerouslySetInnerHTML={{ __html: asciiPlaceholderHTML }} />}
         </div>
         <div className="card-copy">
           <p className="card-meta">Episode {number}<span aria-hidden="true">/</span>{sketch.date}</p>
@@ -52,7 +51,7 @@ export default function SketchCard({ sketch, priority }: { sketch: Sketch; prior
         </div>
       </a>
       <div className="card-secondary-action">
-        <a className="read-lesson" href={sketch.lessonPath}>Read lesson <span aria-hidden="true">→</span></a>
+        <a className="read-lesson" href={sketch.lessonPath} data-lesson-placement="gallery" aria-label={`Read lesson: ${sketch.title}`}>Read lesson <span aria-hidden="true">→</span></a>
       </div>
     </article>
   );

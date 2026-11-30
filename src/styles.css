@@ -82,8 +82,9 @@
   .card-action { display: flex; gap: .45rem; align-items: center; margin-top: 1.5rem; color: hsl(var(--accent)); font-size: .75rem; font-weight: 500; }
   .card-action svg { transition: transform 200ms; }
   .card-secondary-action { position: relative; z-index: 2; border-top: 1px solid hsl(var(--border)); padding: .75rem clamp(1.15rem, 2vw, 1.5rem); }
-  .read-lesson { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: hsl(var(--foreground)); font-size: .78rem; text-decoration: underline; text-decoration-color: hsl(var(--accent) / .65); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 180ms, text-decoration-thickness 180ms; }
-  .read-lesson:hover { color: hsl(var(--accent)); text-decoration-thickness: 2px; }
+  .read-lesson { display: inline-block; align-content: center; min-height: 44px; color: hsl(var(--foreground)); font-size: .95rem; font-weight: 600; text-decoration: underline; text-decoration-color: hsl(var(--accent)); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 180ms, text-decoration-thickness 180ms; }
+  .read-lesson:hover, .read-lesson:focus-visible { color: hsl(var(--accent)); text-decoration-thickness: 2px; }
+  .read-lesson span { color: hsl(var(--accent)); }
   .teaser { border-style: dashed; }
   .teaser-image { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, hsl(var(--accent) / .07), transparent 65%), repeating-linear-gradient(0deg, transparent, transparent 31px, #ffffff04 31px, #ffffff04 32px), repeating-linear-gradient(90deg, transparent, transparent 31px, #ffffff04 31px, #ffffff04 32px), #080c09; }
   .teaser-number { position: absolute; top: 1.5rem; left: 1.5rem; color: hsl(var(--accent) / .6); font-size: .75rem; letter-spacing: .15em; }
@@ -135,6 +136,10 @@
   .lesson-takeaway { margin-top: clamp(3rem, 7vw, 5rem); border-left: 2px solid hsl(var(--accent)); padding: clamp(1.25rem, 3vw, 2rem); background: hsl(var(--accent) / .04); }
   .lesson-takeaway > p:last-child { margin-top: 1rem; max-width: 46rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
   .original-post-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: 2rem; color: hsl(var(--accent)); font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+  .lesson-related { margin-block-start: 2.5rem; border-top: 1px solid hsl(var(--border)); padding-block-start: 1.5rem; }
+  .lesson-related h2 { font: 700 1.3rem 'Space Grotesk', sans-serif; }
+  .lesson-related ul { margin-block-start: .6rem; }
+  .lesson-related .read-lesson { display: block; width: fit-content; padding-block: .65rem; }
   .masthead-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
   .subscribe-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1.15rem; border: 1px solid transparent; border-radius: .4rem; background: hsl(var(--accent)); color: #0a0a0a; font-size: .875rem; font-weight: 600; line-height: 1.4; transition: background 180ms; }
   .subscribe-link:hover { background: #54f5a7; }

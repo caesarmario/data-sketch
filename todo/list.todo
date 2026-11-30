@@ -348,3 +348,16 @@ PREVIEW ROW FILL - OWNER REQUEST 2026-11-03
     unchanged caption, and original shortlink in the combined release.
 [x] Typecheck, lint, build, all 69 tests, and SEO checks pass for episode 11.
 [ ] Verify the deployment preview, merge, and confirm production separately.
+
+LESSON DISCOVERY PILOT - 2026-12-01
+-----------------------------------
+[x] Native first gallery and primary lesson diagrams; keep secondary reveals.
+[x] Make Read lesson visible; add curated links for episodes 02 and 03 in HTML
+    and Markdown. Preserve sources, artwork, publication dates and routes.
+[x] Limit Umami to approved landing tags and one best-effort lesson click per
+    activation. Update privacy copy; retain the separate Cloudflare beacon.
+[x] Typecheck, lint, build, 76 tests, SEO, HTTP smoke and browser checks pass.
+[x] Meet the 150 ms diagram visibility gate on all three measured routes.
+    See docs/lesson-discovery-2026-12-01.md for lab data and the measurement plan.
+[ ] After owner approval, verify the live deploy, share pilot links and compare
+    discovery/performance across full windows. No production metrics claimed yet.

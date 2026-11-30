@@ -2,7 +2,7 @@ export const newsletterConfig = {
   path: '/newsletter',
   privacyPath: '/privacy',
   modifiedAt: '2026-11-08',
-  privacyModifiedAt: '2026-11-08',
+  privacyModifiedAt: '2026-12-01',
   title: 'Data Sketch Newsletter | Mario Caesar',
   heading: 'Data engineering, explained visually.',
   description: 'Data engineering diagrams and worked examples by Mario Caesar, with short explanations you can use in your own work. Two emails a month.',
@@ -36,7 +36,7 @@ export const newsletterConfig = {
     },
     {
       heading: 'Cookies and website visits',
-      body: 'The embedded beehiiv form can use cookies to remember referral information and subscription status. I use Umami to count page visits and Cloudflare Web Analytics to measure visits and website performance. This website does not send your email address or signup form values to those services.',
+      body: 'The embedded beehiiv form can use cookies to remember referral information and subscription status. I use Umami to count page visits and clicks on lesson links. When you arrive from a tagged LinkedIn or newsletter link, Umami receives the campaign label. I use Cloudflare Web Analytics to measure visits and website performance. This website does not send email addresses or signup form values to either analytics service.',
     },
     {
       heading: 'Your choices',

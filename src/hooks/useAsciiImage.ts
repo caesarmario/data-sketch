@@ -4,11 +4,11 @@ import { asciiEnabled } from '../../ascii-boot.mjs';
 
 const revealedByDocument = new WeakMap<Document, Set<string>>();
 
-/** A fresh document starts covered in SSR; cached media follows the same reveal. */
+/** Secondary media starts covered in SSR; primary diagrams stay native. */
 export function useAsciiImage(
   src: string | undefined,
   onUnavailable: () => void,
-  { srcSet, sizes }: { srcSet?: string; sizes?: string } = {},
+  { srcSet, sizes, reveal = true }: { srcSet?: string; sizes?: string; reveal?: boolean } = {},
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -18,7 +18,7 @@ export function useAsciiImage(
     const root = containerRef.current;
     const image = imageRef.current;
     const placeholder = placeholderRef.current;
-    if (!src || !root || !image || !placeholder) return;
+    if (!src || !root || !image || (reveal && !placeholder)) return;
 
     const seen = revealedByDocument.get(root.ownerDocument) ?? new Set<string>();
     revealedByDocument.set(root.ownerDocument, seen);
@@ -43,7 +43,7 @@ export function useAsciiImage(
     };
     const stop = () => {
       const running = controller; controller = undefined; running?.destroy();
-      placeholder.hidden = true;
+      if (placeholder) placeholder.hidden = true;
     };
     const native = () => {
       if (!active || unavailable) return;
@@ -61,7 +61,7 @@ export function useAsciiImage(
     const start = () => {
       queued = false;
       if (!active || done || unavailable || !visible || !imageReady) return;
-      if (!asciiEnabled() || motion?.matches || seen.has(key)) { native(); return; }
+      if (!placeholder || !asciiEnabled() || motion?.matches || seen.has(key)) { native(); return; }
       seen.add(key);
       placeholder.hidden = false;
       try {
@@ -113,7 +113,7 @@ export function useAsciiImage(
     window.addEventListener('ascii:disabled', disabled);
     root.dataset.asciiOwned = 'true';
     if (image.complete && image.naturalWidth === 0) failed();
-    else if (!asciiEnabled() || motion?.matches || !('IntersectionObserver' in window) || seen.has(key)) native();
+    else if (!reveal || !asciiEnabled() || motion?.matches || !('IntersectionObserver' in window) || seen.has(key)) native();
     else {
       root.dataset.imageState = 'pending';
       if (image.complete) loaded();
@@ -145,7 +145,7 @@ export function useAsciiImage(
       // belongs to React and must not be destroyed by effect cleanup.
       root.dataset.imageState = seen.has(key) ? 'ready' : 'pending';
     };
-  }, [src, srcSet, sizes, onUnavailable]);
+  }, [src, srcSet, sizes, reveal, onUnavailable]);
 
   return { containerRef, imageRef, placeholderRef };
 }

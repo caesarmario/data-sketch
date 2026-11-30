@@ -83,10 +83,10 @@ test('newsletter and privacy use their own explicit editorial dates', () => {
   const policyRoute = routeManifest.find(route => route.kind === 'privacy');
   const signupRoute = routeManifest.find(route => route.kind === 'newsletter');
   const policy = fs.readFileSync('dist/privacy.html', 'utf8');
-  assert.equal(newsletterConfig.privacyModifiedAt, '2026-11-08');
+  assert.equal(newsletterConfig.privacyModifiedAt, '2026-12-01');
   assert.equal(policyRoute.modifiedAt, newsletterConfig.privacyModifiedAt);
   assert.equal(signupRoute.modifiedAt, newsletterConfig.modifiedAt);
-  assert.ok(policy.includes(`<time dateTime="${newsletterConfig.privacyModifiedAt}">8 November 2026</time>`) || policy.includes(`<time datetime="${newsletterConfig.privacyModifiedAt}">8 November 2026</time>`));
+  assert.match(policy, /<time datetime="2026-12-01">1 December 2026<\/time>/i);
   assert.ok(files['privacy/index.md'].includes(`Updated: ${newsletterConfig.privacyModifiedAt}`));
   const graph = JSON.parse(renderHead({ route: policyRoute, preview: false }).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   assert.equal(graph.find(entry => entry['@type'] === 'WebPage').dateModified, newsletterConfig.privacyModifiedAt);

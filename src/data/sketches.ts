@@ -3,6 +3,7 @@ export type PublishedSketch = {
   caption?: string;
   href: string;
   lessonPath: string;
+  relatedIds?: readonly number[];
   image: string;
   imageAlt: string;
   dateTime: string;
@@ -78,10 +79,11 @@ export const sketches: Sketch[] = withUpcomingPreviews([
   },
   {
     id: 2, status: 'published', title: 'Join Duplication Debugging Workflow',
-    lesson: 'When a join pushes the numbers up, I check row counts and aggregation first. Then I work through key uniqueness, table grain, join type, and null behavior before changing the query.',
+    lesson: 'If a join inflates your totals, compare row counts before and after the join. Then check what one row represents in each table and how many rows each key can match before you change the query.',
     date: 'Apr 2026', category: 'SQL', tags: ['SQL', 'Joins', 'Debugging'],
     dateTime: '2026-04', month: 'April 2026', lessonPath: '/sketches/join-duplication-debugging/',
-    modifiedAt: '2026-10-21',
+    modifiedAt: '2026-12-01',
+    relatedIds: [6, 10],
     href: 'https://www.linkedin.com/posts/caesarmario_sql-dataengineering-analyticsengineering-activity-7447440590171979776-NY45',
     image: '/images/data-sketch/data-sketch-episode-02.jpg',
     imageAlt: 'Data Sketch Episode 2: Join Duplication Debugging Workflow',
@@ -96,10 +98,11 @@ export const sketches: Sketch[] = withUpcomingPreviews([
   },
   {
     id: 3, status: 'published', title: 'Full Refresh vs Incremental Load',
-    lesson: 'Full refresh is simple and easier to trust while logic is still changing, but that simplicity gets expensive as data grows. This sketch is the checklist I use before moving into incremental loads: checkpoint, watermark, late updates, dedup, and merge safety.',
+    lesson: 'Use a full refresh while rebuilding the table is still cheap or the logic changes often. When rebuilds take too long or cost too much, consider an incremental load if you can track changes, apply updates safely, and account for late records.',
     date: 'May 2026', category: 'Pipelines', tags: ['Incremental Load', 'Full Refresh', 'Watermark'],
     dateTime: '2026-05', month: 'May 2026', lessonPath: '/sketches/full-refresh-vs-incremental-load/',
-    modifiedAt: '2026-10-21',
+    modifiedAt: '2026-12-01',
+    relatedIds: [7, 5],
     href: 'https://www.linkedin.com/posts/caesarmario_dataengineering-datapipelines-etl-share-7447951803163336704-gHz_/',
     image: '/images/data-sketch/data-sketch-episode-03.jpg',
     imageAlt: 'Data Sketch Episode 3: Full Refresh vs Incremental Load',
@@ -262,4 +265,16 @@ export const sketches: Sketch[] = withUpcomingPreviews([
 export function findPublishedSketch(id: number) {
   const sketch = sketches.find(entry => entry.id === id);
   return sketch?.status === 'published' ? sketch : undefined;
+}
+
+export function relatedLessons(sketch: PublishedSketch & { id: number }) {
+  const ids = sketch.relatedIds ?? [];
+  if (ids.includes(sketch.id) || new Set(ids).size !== ids.length) {
+    throw new Error(`Episode ${sketch.id} has duplicate or self-referencing related lessons`);
+  }
+  return ids.map(id => {
+    const lesson = findPublishedSketch(id);
+    if (!lesson) throw new Error(`Related episode ${id} is not published`);
+    return lesson;
+  });
 }

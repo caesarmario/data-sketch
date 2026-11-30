@@ -1,6 +1,6 @@
 # Full Refresh vs Incremental Load
 
-> Full refresh is simple and easier to trust while logic is still changing, but that simplicity gets expensive as data grows. This sketch is the checklist I use before moving into incremental loads: checkpoint, watermark, late updates, dedup, and merge safety.
+> Use a full refresh while rebuilding the table is still cheap or the logic changes often. When rebuilds take too long or cost too much, consider an incremental load if you can track changes, apply updates safely, and account for late records.
 
 May 2026 | Pipelines
 
@@ -40,3 +40,8 @@ Full refresh keeps the logic simple. Incremental loading becomes more useful as 
 
 - [Original LinkedIn post](https://www.linkedin.com/posts/caesarmario_dataengineering-datapipelines-etl-share-7447951803163336704-gHz_/)
 - [Mario Caesar](https://caesarmar.io/index.md)
+
+## Related lessons
+
+- [Late-Arriving Data](https://datasketch.caesarmar.io/sketches/late-arriving-data/index.md)
+- [Safe Publish Pattern Flow](https://datasketch.caesarmar.io/sketches/safe-publish-pattern/index.md)

@@ -93,9 +93,12 @@ are the source of truth; the old optional `CLOUDFLARE_WEB_ANALYTICS_TOKEN` envir
 variable is no longer required or read. Production builds emit one loader, which
 starts the two deferred classic scripts only on `datasketch.caesarmar.io`.
 Development/preview builds omit it, and localhost or other hostnames cannot start it.
-Umami excludes query strings and hashes; its before-send callback also removes
-form properties and sanitizes referrers. No signup-input tracking is implemented.
-The privacy page names both providers and links to their policies.
+Umami keeps only approved campaign tags on the initial landing pageview and
+records one best-effort event for a gallery or related lesson link. It drops
+other URL queries, hashes, external referrer paths and unapproved event data.
+No signup-input tracking is implemented. The privacy page names both providers
+and links to their policies. See [lesson discovery](docs/lesson-discovery-2026-12-01.md)
+for the pilot URLs, measurement definitions and release checks.
 
 Build `v2026.11.08` adds the newsletter randomization and analytics integration.
 See [implementation and verification](docs/newsletter-random-analytics.md).

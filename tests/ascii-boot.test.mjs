@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { asciiBootScript, claimAsciiBoot } from '../ascii-boot.mjs';
+import { routeManifest } from '../site.routes.mjs';
 
 function boot({ reduced = false, observe = true } = {}) {
   const motion = Object.assign(new EventTarget(), { matches: reduced });
@@ -58,4 +59,14 @@ test('every prerendered media route installs the gate before its SSR body and sh
     assert.equal((html.match(/data-ascii-skeleton/g) ?? []).length, media, file);
   }
   assert.ok(routes >= 2);
+});
+
+test('first gallery diagram and all lesson diagrams ship as native eager images', () => {
+  for (const route of routeManifest.filter(entry => entry.kind === 'gallery' || entry.kind === 'lesson')) {
+    const html = fs.readFileSync(`dist/${route.output}`, 'utf8');
+    const media = html.match(/<div class="[^"]*ascii-image[^"]*" data-image-state="ready"><img [^>]+>/g) ?? [];
+    assert.equal(media.length, 1, route.path);
+    assert.match(media[0], /width="1080" height="1350" loading="eager" fetchpriority="high"/);
+    if (route.kind === 'lesson') assert.doesNotMatch(html, /data-ascii-skeleton|data-image-state="pending"/);
+  }
 });

@@ -18,7 +18,7 @@ const flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve()
 
 // Actual hook, controlled readiness and presentation frames. Browser tests also
 // inspect the initial SSR paint and real green canvas pixels with warm cache.
-function harness({ complete = false, valid = true, enabled = true, reduced = false, observe = true, animate = true } = {}) {
+function harness({ complete = false, valid = true, enabled = true, reduced = false, observe = true, animate = true, reveal = true } = {}) {
   let decoded = deferred();
   const image = Object.assign(new EventTarget(), {
     complete, naturalWidth: complete && valid ? 1080 : 0, masked: false,
@@ -58,7 +58,7 @@ function harness({ complete = false, valid = true, enabled = true, reduced = fal
     module, exports: module.exports, IntersectionObserver: Observer, window: browserWindow,
     require: name => {
       if (name === 'react') return {
-        useRef: initial => { const i = refIndex++; return refs[i] ??= { current: [root, image, placeholder][i] ?? initial }; },
+        useRef: initial => { const i = refIndex++; return refs[i] ??= { current: [root, image, reveal ? placeholder : null][i] ?? initial }; },
         useEffect: effect => { install = effect; },
       };
       if (name === '../../ascii-boot.mjs') return { asciiEnabled: () => enabled };
@@ -76,7 +76,7 @@ function harness({ complete = false, valid = true, enabled = true, reduced = fal
       };
     },
   });
-  let src = '/preview.jpg', options = {};
+  let src = '/preview.jpg', options = { reveal };
   const render = () => { refIndex = 0; module.exports.useAsciiImage(src, () => { failures++; }, options); };
   let failures = 0;
   const signal = inside => {
@@ -103,6 +103,21 @@ function harness({ complete = false, valid = true, enabled = true, reduced = fal
   };
 }
 const play = h => { h.enter(); h.paint(); h.paint(); };
+
+test('native diagrams never require a placeholder but still report cached or later image errors', () => {
+  for (const complete of [true, false]) {
+    const h = harness({ reveal: false, complete, valid: false });
+    h.mount(); play(h);
+    if (!complete) {
+      assert.equal(h.root.dataset.imageState, 'ready');
+      h.fail();
+    }
+    assert.equal(h.failures(), 1);
+    assert.equal(h.root.dataset.imageState, 'unavailable');
+    assert.equal(h.runs.length, 0);
+    h.unmount();
+  }
+});
 
 test('SSR starts pending with deterministic glyph markup, independent of image cache', () => {
   const h = harness({ complete: true });

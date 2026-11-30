@@ -9,7 +9,7 @@ import { renderAnalytics } from '../analytics.mjs';
 import { newsletterSampleBootScript, bootstrapNewsletterSamples, selectSampleIds } from '../newsletter-samples.mjs';
 
 const rootDir = fileURLToPath(new URL('../', import.meta.url));
-const { DEFAULT_SORT_ORDER, sketches, sortSketches } = await loadTypeScriptModule(rootDir, 'src/data/sketches.ts');
+const { DEFAULT_SORT_ORDER, relatedLessons, sketches, sortSketches } = await loadTypeScriptModule(rootDir, 'src/data/sketches.ts');
 const publishedSketches = sketches.filter(sketch => sketch.status === 'published');
 const rootRoute = routeManifest.find(route => route.kind === 'gallery');
 if (!rootRoute) throw new Error('Gallery route is missing from the route manifest');
@@ -180,7 +180,7 @@ export function renderHead({ route = rootRoute, preview = true, analyticsToken =
     ...faviconLinks,
     ...siteConfig.fontPreloads.map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`),
     `<script type="application/ld+json">${JSON.stringify(routeSchema(route)).replaceAll('<', '\\u003c')}</script>`,
-    !preview ? renderAnalytics({ ...siteConfig.analytics, cloudflareToken: analyticsToken }) : '',
+    !preview ? renderAnalytics({ ...siteConfig.analytics, cloudflareToken: analyticsToken, paths: routeManifest.map(entry => entry.path) }) : '',
   ].filter(Boolean).join('\n');
   return `<!--seo-head:start-->\n${tags}\n<!--seo-head:end-->`;
 }
@@ -270,7 +270,8 @@ function renderLessonMarkdown(route) {
   const sketch = publishedSketchForRoute(route);
   if (!sketch) throw new Error(`Published sketch is missing for route ${route.path}`);
   const steps = sketch.walkthrough.map(step => `### ${step.heading}\n\n${step.body}`).join('\n\n');
-  return `# ${sketch.title}\n\n> ${sketch.lesson}\n\n${sketch.month} | ${sketch.category}\n\nTags: ${sketch.tags.join(', ')}\n\nCanonical page: ${absoluteUrl(route.path)}\n\n![${sketch.imageAlt}](${absoluteUrl(sketch.image)})\n\n${sketch.caption ? `## LinkedIn caption\n\n${sketch.caption}\n\n` : ''}## Reading the sketch\n\n${steps}\n\n## Takeaway\n\n${sketch.takeaway}\n\n## Sources\n\n- [Original LinkedIn post](${sketch.href})\n- [Mario Caesar](${siteConfig.portfolioUrl}/index.md)\n`;
+  const related = relatedLessons(sketch).map(lesson => `- [${lesson.title}](${absoluteUrl(lesson.lessonPath)}index.md)`).join('\n');
+  return `# ${sketch.title}\n\n> ${sketch.lesson}\n\n${sketch.month} | ${sketch.category}\n\nTags: ${sketch.tags.join(', ')}\n\nCanonical page: ${absoluteUrl(route.path)}\n\n![${sketch.imageAlt}](${absoluteUrl(sketch.image)})\n\n${sketch.caption ? `## LinkedIn caption\n\n${sketch.caption}\n\n` : ''}## Reading the sketch\n\n${steps}\n\n## Takeaway\n\n${sketch.takeaway}\n\n## Sources\n\n- [Original LinkedIn post](${sketch.href})\n- [Mario Caesar](${siteConfig.portfolioUrl}/index.md)\n${related ? `\n## Related lessons\n\n${related}\n` : ''}`;
 }
 
 function renderHeaders(preview) {

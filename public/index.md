@@ -88,7 +88,7 @@ Tags: Bronze Silver Gold, Lakehouse, Data Modeling
 
 May 2026 | Pipelines
 
-Full refresh is simple and easier to trust while logic is still changing, but that simplicity gets expensive as data grows. This sketch is the checklist I use before moving into incremental loads: checkpoint, watermark, late updates, dedup, and merge safety.
+Use a full refresh while rebuilding the table is still cheap or the logic changes often. When rebuilds take too long or cost too much, consider an incremental load if you can track changes, apply updates safely, and account for late records.
 
 Tags: Incremental Load, Full Refresh, Watermark
 
@@ -98,7 +98,7 @@ Tags: Incremental Load, Full Refresh, Watermark
 
 April 2026 | SQL
 
-When a join pushes the numbers up, I check row counts and aggregation first. Then I work through key uniqueness, table grain, join type, and null behavior before changing the query.
+If a join inflates your totals, compare row counts before and after the join. Then check what one row represents in each table and how many rows each key can match before you change the query.
 
 Tags: SQL, Joins, Debugging
 
