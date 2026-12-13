@@ -4,6 +4,26 @@
 
 Canonical page: https://datasketch.caesarmar.io/
 
+## Idempotent Pipelines: Safe to Retry
+
+December 2026 | Pipelines
+
+Retry the same logical batch without changing its intended result. Compare the order IDs and values after the retry.
+
+Tags: Idempotency, Retries, Data Quality
+
+[Read the lesson](https://datasketch.caesarmar.io/sketches/idempotent-pipelines/index.md) | [Original LinkedIn post](https://lnkd.in/p/g2-CGRqe)
+
+## Backfill vs Replay
+
+November 2026 | Pipelines
+
+Define which historical results to rebuild, then choose input history that covers the agreed scope.
+
+Tags: Backfill, Replay, Stream Processing
+
+[Read the lesson](https://datasketch.caesarmar.io/sketches/backfill-vs-replay/index.md) | [Original LinkedIn post](https://lnkd.in/p/gyU_5mPc)
+
 ## Data Lineage: What Breaks If This Table Changes?
 
 November 2026 | Data Governance

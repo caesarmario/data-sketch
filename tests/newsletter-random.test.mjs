@@ -64,7 +64,7 @@ test('CSR chooses once per document, while fresh documents get independent choic
 });
 
 test('invalid, duplicate, or upcoming seeded IDs fall back to valid public lessons', () => {
-  for (const value of ['11,12','2,2','10,13','bad','1,2,3']) {
+  for (const value of ['11,14','2,2','10,15','bad','1,2,3']) {
     const r=reader(), ids=r.get({ querySelector:()=>({ dataset:{ newsletterSampleIds:value } }) });
     assert.deepEqual(ids,newsletterConfig.sampleEpisodeIds); assert.equal(r.choices(),0);
   }
@@ -79,7 +79,9 @@ test('only newsletter HTML carries the bounded parser bootstrap and published ca
     if (route.kind!=='newsletter') continue;
     assert.ok(body.includes('data-sketch-episode-10.jpg'));
     assert.ok(body.includes('data-sketch-episode-11.jpg'));
-    for (const id of [12,13,14]) assert.ok(!body.includes(`episode-${id}`));
+    assert.ok(body.includes('data-sketch-episode-12.jpg'));
+    assert.ok(body.includes('data-sketch-episode-13.jpg'));
+    for (const id of [14,15,16]) assert.ok(!body.includes(`episode-${id}`));
     assert.ok(html.includes('data-newsletter-sample-ids="2,8"'));
     assert.equal((html.match(/data-newsletter-episode=/g)??[]).length,2);
     assert.ok(html.indexOf('<script data-newsletter-sample-selection>')>html.indexOf('</main>'));

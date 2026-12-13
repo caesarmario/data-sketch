@@ -188,6 +188,28 @@ export const routeManifest = Object.freeze([
     title: 'Data Lineage: What Breaks If This Table Changes? | Data Sketch',
     description: 'Trace what feeds a table and check which pipelines, dashboards, and consumers depend on it before deploying a change.',
   },
+  {
+    kind: 'lesson',
+    path: '/sketches/backfill-vs-replay/',
+    output: 'sketches/backfill-vs-replay/index.html',
+    markdownPath: '/sketches/backfill-vs-replay/index.md',
+    markdownOutput: 'sketches/backfill-vs-replay/index.md',
+    slug: 'backfill-vs-replay',
+    episodeId: 12,
+    title: 'Backfill vs Replay | Data Sketch',
+    description: 'Compare rebuilding historical results with replaying retained inputs, and check which dates and input history the job needs.',
+  },
+  {
+    kind: 'lesson',
+    path: '/sketches/idempotent-pipelines/',
+    output: 'sketches/idempotent-pipelines/index.html',
+    markdownPath: '/sketches/idempotent-pipelines/index.md',
+    markdownOutput: 'sketches/idempotent-pipelines/index.md',
+    slug: 'idempotent-pipelines',
+    episodeId: 13,
+    title: 'Idempotent Pipelines: Safe to Retry | Data Sketch',
+    description: 'See how duplicate appends and keyed overwrites behave when the same order batch runs again after a successful write.',
+  },
 ]);
 
 /** @type {ReadonlyMap<string, string>} */

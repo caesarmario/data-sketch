@@ -260,6 +260,40 @@ export const sketches: Sketch[] = withUpcomingPreviews([
     ],
     takeaway: 'Before you rename a column or change its type, use lineage to find the consumers that could break even if the pipeline still runs.',
   },
+  {
+    id: 12, status: 'published', title: 'Backfill vs Replay',
+    lesson: 'Define which historical results to rebuild, then choose input history that covers the agreed scope.',
+    date: 'Nov 2026', category: 'Pipelines', tags: ['Backfill', 'Replay', 'Stream Processing'],
+    dateTime: '2026-11', month: 'November 2026', lessonPath: '/sketches/backfill-vs-replay/',
+    modifiedAt: '2026-12-13',
+    href: 'https://lnkd.in/p/gyU_5mPc',
+    image: '/images/data-sketch/data-sketch-episode-12.jpg',
+    imageAlt: 'A table compares backfill and replay by meaning, action, and scope. Backfill fills or recomputes past results. Replay rereads retained records.',
+    caption: "[Data Sketch #12] 🔄Backfill vs 🔁 Replay\n\nWelcome back to Data Sketch. One diagram, one lesson. ✍️\n\nWhen an older result needs rebuilding, I'd first agree on what it should contain. Then I'd check which input history is still usable.\n\nHere, backfill means filling or recomputing historical coverage. Replay means rereading retained inputs. These are working meanings; tools may use the terms differently.\n\nThey can describe the same job. Replaying retained events can perform a backfill. Reading versioned raw files can also serve that historical goal without an event log. Replay can serve other goals too, such as rebuilding a current projection.\n\nA simple illustration 💭: rebuild the distinct paid-order count for October 1, 2026 (UTC), using corrected logic v2 and inputs published before October 4, 00:00 UTC.\n\nOrders A and B were paid on October 1, but B's event was published on October 3. If versioned files and a retained event log each preserve the complete relevant input, either route should produce the same candidate: 2 orders. Their results are not added together.\n\nReading only October 1 publications would miss B. Event time, publication time, and log positions describe different boundaries.\n\nThat example assumes complete inputs and the same interpretation. In practice, check retention, compaction, historical schema readers, and the intended logic. Make target writes safe to repeat, and protect external actions separately. Notifications and payments are disabled in this illustration; an exactly-once label alone does not establish that protection.\n\nBefore release, validate coverage and the candidate against the agreed scope. Which input history would you trust to rebuild an older result in your stack?\n\nTags:\n#DataSketch #DataEngineering #Backfill #StreamProcessing",
+    walkthrough: [
+      { heading: 'Define the historical result', body: 'Agree on the dates or partitions, the logic to use, and the cutoff for inputs before you rebuild.' },
+      { heading: 'Choose the input history', body: 'Use retained events or versioned raw files that cover the scope. Check that your readers support the historical schemas.' },
+      { heading: 'Validate before release', body: 'Compare the candidate against the agreed coverage. Make writes safe to repeat and protect external actions separately.' },
+    ],
+    takeaway: 'Set the historical coverage goal first. Replay retained inputs when they cover that goal.',
+  },
+  {
+    id: 13, status: 'published', title: 'Idempotent Pipelines: Safe to Retry',
+    lesson: 'Retry the same logical batch without changing its intended result. Compare the order IDs and values after the retry.',
+    date: 'Dec 2026', category: 'Pipelines', tags: ['Idempotency', 'Retries', 'Data Quality'],
+    dateTime: '2026-12', month: 'December 2026', lessonPath: '/sketches/idempotent-pipelines/',
+    modifiedAt: '2026-12-13',
+    href: 'https://lnkd.in/p/g2-CGRqe',
+    image: '/images/data-sketch/data-sketch-episode-13.jpg',
+    imageAlt: 'Two flows retry orders A and B. Append produces four rows. Keyed overwrite leaves two rows with the original amounts of 1200 and 800 cents.',
+    caption: "[Data Sketch #13] 🛠️ Idempotent Pipelines: Safe to Retry\n\nWelcome back to Data Sketch. One diagram, one lesson from things I've learned in data engineering ✍️\n\nA failed task doesn't always mean the write failed.\n\nImagine the database saves two orders, but the worker never receives the success acknowledgment. The task retries even though the data is already there.\n\nAn idempotent write preserves the intended business state when the same logical batch runs again. The task can still execute more than once.\n\nTake illustrative batch B17 for business date 2026-10-26: Order A has 1200 cents and Order B has 800 cents, both stored as integer cents.\n\nCompare two designs, each starting empty for that date.\n\nAppend without enforced business uniqueness writes both orders again. After retry, there are four rows: two copies of Order A at 1200 cents and two of Order B at 800 cents.\n\nKeyed overwrite assigns the same incoming amounts again. After retry, that date still has two orders: Order A at 1200 cents and Order B at 800 cents.\n\nIn this PostgreSQL example, source keys are unique and non-null, the target enforces a primary key on (business_date, order_id), and both orders are written in one atomic statement. Overwrite updates those keys without replacing the whole table or deleting rows absent from the batch.\n\nBut MERGE or UPSERT alone doesn't make retries safe 😅\n\nIf the update adds the incoming amount to the stored amount, every retry adds it again.\n\nB17 must reuse a frozen input snapshot and unchanged, deterministic code and business rules across attempts. Filtering by the same date doesn't freeze changing data.\n\nThis example assumes no conflicting newer writes. A stale retry could overwrite a correction, so production needs an explicit policy for concurrency and version ordering.\n\nThe scope here is table rows and values. Emails, payments and remote API calls need their own retry handling.\n\nThe practical check 💡\nRepeat a committed write and compare the expected order IDs and amounts. Matching row counts alone aren't enough.\n\nHow do you test a retry when the write succeeds but the task never records success?\n\nTags:\n#DataEngineering #DataPipelines #Idempotency #ApacheAirflow",
+    walkthrough: [
+      { heading: 'Start with a committed batch', body: 'The database saves orders A and B, but the worker misses the success acknowledgment and retries the same batch.' },
+      { heading: 'Compare the two writes', body: 'Append without enforced business uniqueness repeats both rows. Keyed overwrite sets the same amounts again for the same business date and order IDs.' },
+      { heading: 'Test business values after retry', body: 'Reuse the frozen inputs and deterministic logic. Check the exact order IDs and amounts and define how newer writes should take precedence.' },
+    ],
+    takeaway: 'Repeat a committed write in your test and compare the resulting business keys and values.',
+  },
 ]);
 
 export function findPublishedSketch(id: number) {

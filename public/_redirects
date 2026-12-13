@@ -14,5 +14,7 @@
 /sketches/partitioning/index.html /sketches/partitioning/ 301!
 /sketches/data-contracts/index.html /sketches/data-contracts/ 301!
 /sketches/data-lineage/index.html /sketches/data-lineage/ 301!
+/sketches/backfill-vs-replay/index.html /sketches/backfill-vs-replay/ 301!
+/sketches/idempotent-pipelines/index.html /sketches/idempotent-pipelines/ 301!
 /404.html /404.html 404!
 /* /404.html 404
