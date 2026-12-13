@@ -117,6 +117,22 @@
   X-Robots-Tag: noindex, follow
   Link: <https://datasketch.caesarmar.io/sketches/data-lineage/>; rel="canonical", <https://datasketch.caesarmar.io/llms.txt>; rel="describedby"; type="text/markdown"
 
+/sketches/backfill-vs-replay/
+  Link: <https://datasketch.caesarmar.io/sketches/backfill-vs-replay/>; rel="canonical", <https://datasketch.caesarmar.io/llms.txt>; rel="describedby"; type="text/markdown", <https://datasketch.caesarmar.io/sketches/backfill-vs-replay/index.md>; rel="alternate"; type="text/markdown"
+
+/sketches/backfill-vs-replay/index.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex, follow
+  Link: <https://datasketch.caesarmar.io/sketches/backfill-vs-replay/>; rel="canonical", <https://datasketch.caesarmar.io/llms.txt>; rel="describedby"; type="text/markdown"
+
+/sketches/idempotent-pipelines/
+  Link: <https://datasketch.caesarmar.io/sketches/idempotent-pipelines/>; rel="canonical", <https://datasketch.caesarmar.io/llms.txt>; rel="describedby"; type="text/markdown", <https://datasketch.caesarmar.io/sketches/idempotent-pipelines/index.md>; rel="alternate"; type="text/markdown"
+
+/sketches/idempotent-pipelines/index.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex, follow
+  Link: <https://datasketch.caesarmar.io/sketches/idempotent-pipelines/>; rel="canonical", <https://datasketch.caesarmar.io/llms.txt>; rel="describedby"; type="text/markdown"
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

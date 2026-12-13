@@ -19,7 +19,7 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const schemaGraph = head => JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('editorial dates describe website updates without changing publication months', () => {
-  const updatedDates = { 2: '2026-12-01', 3: '2026-12-01', 10: '2026-11-03', 11: '2026-11-23' };
+  const updatedDates = { 2: '2026-12-01', 3: '2026-12-01', 10: '2026-11-03', 11: '2026-11-23', 12: '2026-12-13', 13: '2026-12-13' };
   for (const sketch of sketches.filter(entry => entry.status === 'published')) {
     assert.equal(sketch.modifiedAt, updatedDates[sketch.id] ?? '2026-10-21');
     assert.match(sketch.dateTime, /^\d{4}-\d{2}$/);
@@ -33,7 +33,7 @@ test('editorial dates describe website updates without changing publication mont
 
 test('updating one episode changes only its lesson and the gallery lastmod', () => {
   const before = routeManifest.map(route => calculateRouteLastmod(route, sketches, siteConfig.contentUpdated));
-  const changed = sketches.map(sketch => sketch.id === 9 ? { ...sketch, modifiedAt: '2026-12-02' } : sketch);
+  const changed = sketches.map(sketch => sketch.id === 9 ? { ...sketch, modifiedAt: '2026-12-14' } : sketch);
   const after = routeManifest.map(route => calculateRouteLastmod(route, changed, siteConfig.contentUpdated));
   assert.deepEqual(routeManifest.filter((route, index) => before[index] !== after[index]).map(route => route.path), ['/', '/sketches/partitioning/']);
   for (const lesson of lessons) {
@@ -49,7 +49,7 @@ test('editorial dates fail closed for missing, impossible or imprecise values', 
     const changed = sketches.map(sketch => sketch.id === route.episodeId ? { ...sketch, modifiedAt: date } : sketch);
     assert.throws(() => calculateRouteLastmod(route, changed, siteConfig.contentUpdated));
   }
-  assert.throws(() => calculateRouteLastmod({ kind: 'lesson', episodeId: 12 }, sketches, siteConfig.contentUpdated));
+  assert.throws(() => calculateRouteLastmod({ kind: 'lesson', episodeId: 14 }, sketches, siteConfig.contentUpdated));
   assert.throws(() => calculateRouteLastmod({ kind: 'unknown' }, sketches, siteConfig.contentUpdated));
 });
 
@@ -70,8 +70,8 @@ test('gallery configuration supplies the intro and all metadata descriptions', (
 
 test('image sitemap retains discovery without deprecated caption tags', () => {
   const xml = generateFiles()['sitemap.xml'];
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 14);
-  assert.equal((xml.match(/<image:loc>/g) ?? []).length, 24);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 16);
+  assert.equal((xml.match(/<image:loc>/g) ?? []).length, 28);
   assert.ok(!xml.includes('<image:caption>'));
   for (const lesson of lessons) {
     assert.ok(xml.includes(`<loc>${siteConfig.baseUrl}${lesson.path}</loc><lastmod>${routeLastmod(lesson)}</lastmod>`));

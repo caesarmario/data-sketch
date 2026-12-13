@@ -361,3 +361,12 @@ LESSON DISCOVERY PILOT - 2026-12-01
     See docs/lesson-discovery-2026-12-01.md for lab data and the measurement plan.
 [ ] After owner approval, verify the live deploy, share pilot links and compare
     discovery/performance across full windows. No production metrics claimed yet.
+
+WEBSITE RELEASE - EPISODES 12 AND 13 - 2026-12-13
+------------------------------------------------
+[x] Verify both published LinkedIn posts and preserve their original shortlinks.
+[x] Add complete captions and JPEGs, preserving prior episode data and artwork.
+[x] Build both lesson routes, Markdown exports and SEO entries. Keep 13 lessons
+    and two asset-free previews in the existing gallery.
+[x] Typecheck, lint, build, 76 tests and SEO checks pass.
+[ ] Confirm the production deploy and verify both public lesson pages.
