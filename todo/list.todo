@@ -370,3 +370,11 @@ WEBSITE RELEASE - EPISODES 12 AND 13 - 2026-12-13
     and two asset-free previews in the existing gallery.
 [x] Typecheck, lint, build, 76 tests and SEO checks pass.
 [ ] Confirm the production deploy and verify both public lesson pages.
+
+WEBSITE RELEASE - EPISODE 14
+----------------------------
+[x] Verify the published LinkedIn post and preserve its original shortlink.
+[x] Add the complete caption and full-frame JPEG to the lesson and Markdown.
+[x] Keep fourteen published lessons and one asset-free preview in one grid.
+[x] Run typecheck, lint, build, tests and SEO checks.
+[ ] Confirm the production deploy and verify the public lesson page.

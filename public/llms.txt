@@ -22,6 +22,7 @@ Canonical site: https://datasketch.caesarmar.io/. Use the lesson sources below f
 - [Data Lineage: What Breaks If This Table Changes?](https://datasketch.caesarmar.io/sketches/data-lineage/index.md): Trace what feeds a table and check which pipelines, dashboards, and consumers depend on it before deploying a change.
 - [Backfill vs Replay](https://datasketch.caesarmar.io/sketches/backfill-vs-replay/index.md): Compare rebuilding historical results with replaying retained inputs, and check which dates and input history the job needs.
 - [Idempotent Pipelines: Safe to Retry](https://datasketch.caesarmar.io/sketches/idempotent-pipelines/index.md): See how duplicate appends and keyed overwrites behave when the same order batch runs again after a successful write.
+- [CDC Deletes: Why Upserts Are Not Enough](https://datasketch.caesarmar.io/sketches/cdc-deletes/index.md): Follow a CDC delete from source to target and see why insert-or-update handling leaves a stale row.
 
 ## Author source
 
