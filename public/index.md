@@ -4,6 +4,16 @@
 
 Canonical page: https://datasketch.caesarmar.io/
 
+## CDC Deletes: Why Upserts Are Not Enough
+
+December 2026 | Pipelines
+
+Trace a captured delete through the pipeline and verify that the matching key is absent from the current-state target.
+
+Tags: CDC, Deletes, Data Quality
+
+[Read the lesson](https://datasketch.caesarmar.io/sketches/cdc-deletes/index.md) | [Original LinkedIn post](https://lnkd.in/p/gcGPeEkd)
+
 ## Idempotent Pipelines: Safe to Retry
 
 December 2026 | Pipelines

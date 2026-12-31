@@ -294,6 +294,23 @@ export const sketches: Sketch[] = withUpcomingPreviews([
     ],
     takeaway: 'Repeat a committed write in your test and compare the resulting business keys and values.',
   },
+  {
+    id: 14, status: 'published', title: 'CDC Deletes: Why Upserts Are Not Enough',
+    lesson: 'Trace a captured delete through the pipeline and verify that the matching key is absent from the current-state target.',
+    date: 'Dec 2026', category: 'Pipelines', tags: ['CDC', 'Deletes', 'Data Quality'],
+    dateTime: '2026-12', month: 'December 2026', lessonPath: '/sketches/cdc-deletes/',
+    modifiedAt: '2027-01-04',
+    href: 'https://lnkd.in/p/gcGPeEkd',
+    image: '/images/data-sketch/data-sketch-episode-14.jpg',
+    imageAlt: 'The source deletes a row and CDC captures the delete. The insert-and-update-only path leaves the row in its target. The path that applies the supported delete removes it.',
+    caption: "[Data Sketch #14] 🗑️ CDC Deletes: Why Upserts Are Not Enough\n\nWelcome back to Data Sketch. One diagram, one lesson from things I've learned in data engineering ✍️\n\nA customer can disappear from the source and still exist downstream.\n\nImagine customer_id 42, with plan basic, already exists in the source and in each of two independent current-state targets. The source commits a hard delete, and change data capture (CDC) captures the deletion with the same customer key.\n\nCompare two handling policies after processing finishes.\n\nOne handles inserts and updates but deliberately ignores deletes. Customer 42 stays in that target with plan basic: a stale row.\n\nThe other successfully applies a supported delete for customer_id 42. That row is now absent from its target, matching this source deletion.\n\nHere, upsert means insert-or-update handling alone. Delete support depends on the connector and target, with the correct key mapping and configuration. A pipeline needs an explicit policy for carrying the deletion signal through to the target.\n\nThis example assumes changes are applied in source order, with no competing writes. An older update applied after the delete can recreate the row, so ordering or source-version rules and enough recovery history matter. A keyed delete alone doesn't make every replay safe.\n\nA soft-delete flag is different: the row stays stored, and consumers need a policy to filter, retain or remove it. Likewise, a row missing from a partial incremental extract isn't proof that it was deleted.\n\nThe target contract matters too. A history or audit store may intentionally retain records after a source deletion. This diagram is about a current-state target.\n\nThe practical check 💡\nTrace a captured delete through the pipeline and verify that the matching target key is absent after successful processing. Include an older update arriving after the delete in your validation.\n\nHow do you check that source deletes reach your current-state targets?\n\nTags:\n#DataEngineering #CDC #DataPipelines #DataQuality",
+    walkthrough: [
+      { heading: 'Capture the source delete', body: 'The source removes a row and change data capture records the deletion with the same key.' },
+      { heading: 'Compare the target policies', body: 'Insert-or-update handling alone leaves a stale row. A supported delete with the correct key removes the matching row from a current-state target.' },
+      { heading: 'Validate ordering and recovery', body: 'Check that the key is absent after processing. Test whether an older update arriving after the delete recreates the row.' },
+    ],
+    takeaway: 'Verify that captured deletes reach the target and that older updates cannot recreate deleted rows.',
+  },
 ]);
 
 export function findPublishedSketch(id: number) {

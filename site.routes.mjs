@@ -210,6 +210,17 @@ export const routeManifest = Object.freeze([
     title: 'Idempotent Pipelines: Safe to Retry | Data Sketch',
     description: 'See how duplicate appends and keyed overwrites behave when the same order batch runs again after a successful write.',
   },
+  {
+    kind: 'lesson',
+    path: '/sketches/cdc-deletes/',
+    output: 'sketches/cdc-deletes/index.html',
+    markdownPath: '/sketches/cdc-deletes/index.md',
+    markdownOutput: 'sketches/cdc-deletes/index.md',
+    slug: 'cdc-deletes',
+    episodeId: 14,
+    title: 'CDC Deletes: Why Upserts Are Not Enough | Data Sketch',
+    description: 'Follow a CDC delete from source to target and see why insert-or-update handling leaves a stale row.',
+  },
 ]);
 
 /** @type {ReadonlyMap<string, string>} */
