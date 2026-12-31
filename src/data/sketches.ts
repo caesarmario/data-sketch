@@ -299,7 +299,7 @@ export const sketches: Sketch[] = withUpcomingPreviews([
     lesson: 'Trace a captured delete through the pipeline and verify that the matching key is absent from the current-state target.',
     date: 'Dec 2026', category: 'Pipelines', tags: ['CDC', 'Deletes', 'Data Quality'],
     dateTime: '2026-12', month: 'December 2026', lessonPath: '/sketches/cdc-deletes/',
-    modifiedAt: '2027-01-04',
+    modifiedAt: '2026-12-31',
     href: 'https://lnkd.in/p/gcGPeEkd',
     image: '/images/data-sketch/data-sketch-episode-14.jpg',
     imageAlt: 'The source deletes a row and CDC captures the delete. The insert-and-update-only path leaves the row in its target. The path that applies the supported delete removes it.',

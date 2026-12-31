@@ -378,3 +378,9 @@ WEBSITE RELEASE - EPISODE 14
 [x] Keep fourteen published lessons and one asset-free preview in one grid.
 [x] Run typecheck, lint, build, tests and SEO checks.
 [ ] Confirm the production deploy and verify the public lesson page.
+
+EPISODE 14 EDITORIAL DATE CORRECTION - 2026-12-31
+------------------------------------------------
+[x] Align the episode and gallery SEO dates with the original website release.
+[x] Run typecheck, lint, build, 76 tests and SEO checks.
+[ ] Verify the corrected metadata on the public site after deployment.

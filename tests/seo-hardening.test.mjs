@@ -19,7 +19,7 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const schemaGraph = head => JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('editorial dates describe website updates without changing publication months', () => {
-  const updatedDates = { 2: '2026-12-01', 3: '2026-12-01', 10: '2026-11-03', 11: '2026-11-23', 12: '2026-12-13', 13: '2026-12-13', 14: '2027-01-04' };
+  const updatedDates = { 2: '2026-12-01', 3: '2026-12-01', 10: '2026-11-03', 11: '2026-11-23', 12: '2026-12-13', 13: '2026-12-13', 14: '2026-12-31' };
   for (const sketch of sketches.filter(entry => entry.status === 'published')) {
     assert.equal(sketch.modifiedAt, updatedDates[sketch.id] ?? '2026-10-21');
     assert.match(sketch.dateTime, /^\d{4}-\d{2}$/);
